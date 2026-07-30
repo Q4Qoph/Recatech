@@ -1,0 +1,63 @@
+---
+const values = [
+  { 
+    title: "Reliable Solutions", 
+    desc: "We deliver dependable and high-quality solutions you can trust.", 
+    icon: "M10.947 1.637l.643 2.115a2 2 0 001.69 1.342l2.196.22c1.724.173 2.41 2.302 1.096 3.332l-1.688 1.325a2 2 0 00-.73 1.954l.512 2.158c.4 1.686-1.393 2.993-2.88 2.122l-1.92-1.124a2 2 0 00-2.023 0l-1.92 1.124c-1.487.87-3.28-.436-2.88-2.122l.513-2.158a2 2 0 00-.73-1.954l-1.688-1.325c-1.314-1.03-.628-3.16 1.096-3.333l2.196-.22a2 2 0 001.69-1.341l.643-2.115c.504-1.657 2.87-1.657 3.374 0z" 
+  },
+  { 
+    title: "Innovation", 
+    desc: "We embrace innovation to provide smart and future-ready solutions.", 
+    icon: "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" 
+  },
+  { 
+    title: "Integrity", 
+    desc: "We operate with honesty, transparency, and professionalism.", 
+    icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" 
+  },
+  { 
+    title: "Customer Focus", 
+    desc: "Our customers are at the heart of our decisions and actions.", 
+    icon: "M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" 
+  },
+  { 
+    title: "Excellence", 
+    desc: "We are committed to exceeding expectations.", 
+    icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" 
+  }
+];
+---
+
+<section id="mission" class="py-24 relative overflow-hidden" style="background-color: var(--brand-blue);">
+  {/* Abstract Background Elements */}
+  <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full border-[20px]" style="border-color: var(--brand-orange);"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 rounded-full border-[10px] border-white"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+    
+    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-8 uppercase">
+      Our Mission
+    </h2>
+    
+    <p class="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto leading-relaxed mb-20 font-light">
+      "To deliver <span style="color: var(--brand-orange);" class="font-semibold">reliable, innovative, and cost-effective</span> technology and security solutions that empower businesses and homes. We are committed to excellence, integrity, and customer satisfaction, ensuring a safer, smarter, and more connected future for all."
+    </p>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+      {values.map((val) => (
+        <div class="flex flex-col items-center">
+          <div class="w-20 h-20 rounded-full flex items-center justify-center mb-5 border-2 border-blue-800 bg-blue-900/40 shadow-inner group hover:border-orange-500 transition-colors duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 transition-transform duration-300 group-hover:scale-110" style="color: var(--brand-orange);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d={val.icon} />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">{val.title}</h3>
+          <p class="text-sm text-blue-200 leading-relaxed max-w-[200px]">{val.desc}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
