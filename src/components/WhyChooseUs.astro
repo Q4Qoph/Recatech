@@ -7,11 +7,46 @@ const reasons = [
 ];
 ---
 
-<section id="why-us" class="py-20 bg-white">
+{/* ── MOBILE: image as full background ── */}
+<section id="why-us" class="relative py-20 overflow-hidden lg:hidden">
+  <div class="absolute inset-0 z-0">
+    <img
+      src="/images/why-us.webp"
+      alt="Recatech technician"
+      class="w-full h-full object-cover object-top"
+    />
+    <div class="absolute inset-0" style="background: rgba(10,35,66,0.82);"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center gap-4 mb-4">
+      <div class="h-0.5 w-12" style="background-color: var(--brand-orange);"></div>
+      <h2 class="text-3xl font-extrabold tracking-tight uppercase text-white">Why Choose Us?</h2>
+    </div>
+    <p class="text-lg text-blue-100 mb-8">
+      We bring years of expertise and a strict commitment to quality, ensuring your technology and security systems operate flawlessly.
+    </p>
+    <ul class="space-y-4">
+      {reasons.map((item) => (
+        <li class="flex items-center gap-4 bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/20 hover:border-orange-400/60 transition-colors">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--brand-orange);">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <span class="text-lg font-bold text-white">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{/* ── DESKTOP: two-column, image on the right ── */}
+<section id="why-us-desktop" class="hidden lg:block py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 items-center">
-      
-      {/* Left Column: Checklist */}
+
+      {/* Left: text & checklist */}
       <div>
         <div class="flex items-center gap-4 mb-4">
           <div class="h-0.5 w-12" style="background-color: var(--brand-orange);"></div>
@@ -22,7 +57,6 @@ const reasons = [
         <p class="text-lg text-slate-600 mb-8">
           We bring years of expertise and a strict commitment to quality, ensuring your technology and security systems operate flawlessly.
         </p>
-        
         <ul class="space-y-5">
           {reasons.map((item) => (
             <li class="flex items-center gap-4 bg-slate-50 p-4 rounded-lg border border-slate-100 shadow-sm hover:border-orange-200 transition-colors">
@@ -37,15 +71,15 @@ const reasons = [
         </ul>
       </div>
 
-      {/* Right Column: Image Placeholder */}
-      <div class="relative hidden lg:block rounded-2xl overflow-hidden border-8 border-slate-50 shadow-2xl aspect-square bg-slate-200 flex items-center justify-center">
-        <div class="absolute inset-0 bg-gradient-to-tr from-slate-300 to-slate-100"></div>
-        <p class="text-slate-500 font-mono text-sm relative z-10 text-center p-4">
-          [ Placeholder for Installation Collage ]<br/>
-          src="/images/why-us.jpg"
-        </p>
+      {/* Right: technician image, no frame/background */}
+      <div class="flex items-end justify-center">
+        <img
+          src="/images/why-us.webp"
+          alt="Recatech technician with CCTV and electrical tools"
+          class="w-full h-auto object-contain"
+        />
       </div>
-      
+
     </div>
   </div>
 </section>
